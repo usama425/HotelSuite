@@ -172,7 +172,7 @@ hotel.check_out = function (stay, after) {
 		due.forEach((f, i) => {
 			fields.push(
 				{ fieldtype: "Section Break", label: __("Folio {0} · {1}", [f.folio_window, f.bill_to_name || ""]) },
-				{ fieldname: `info_${i}`, fieldtype: "HTML", options: `<p>${__("Balance")}: <b>${hotel.money(f.balance)}</b> · <a href="/desk/guest-folio/${encodeURIComponent(f.name)}">${hotel.escape(f.name)}</a></p>` },
+				{ fieldname: `info_${i}`, fieldtype: "HTML", options: `<p>${__("Balance")}: <b>${hotel.money(f.balance)}</b> · <a href="/app/guest-folio/${encodeURIComponent(f.name)}">${hotel.escape(f.name)}</a></p>` },
 				{ fieldname: `method_${i}`, fieldtype: "Select", label: __("Payment Method"), options: methods, default: f.bill_to === "Company" ? "Direct Bill" : methods[0] },
 				{ fieldtype: "Column Break" },
 				{ fieldname: `amount_${i}`, fieldtype: "Currency", label: __("Amount"), default: f.balance },
@@ -335,7 +335,7 @@ $(document).on("app_ready", function () {
 	frappe.realtime.on("hotel_alert", (data) => {
 		const link =
 			data.doctype && data.name
-				? ` <a href="/desk/${frappe.router.slug(data.doctype)}/${encodeURIComponent(data.name)}">${__("Open")}</a>`
+				? ` <a href="/app/${frappe.router.slug(data.doctype)}/${encodeURIComponent(data.name)}">${__("Open")}</a>`
 				: "";
 		frappe.show_alert({ message: hotel.escape(data.subject) + link, indicator: "blue" }, 12);
 	});

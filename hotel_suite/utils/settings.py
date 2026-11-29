@@ -17,7 +17,7 @@ def setting(fieldname, default=None):
 
 
 def settings_link() -> str:
-	return '<a href="/desk/hotelsuite-settings">' + _("HotelSuite Settings") + "</a>"
+	return '<a href="/app/hotelsuite-settings">' + _("HotelSuite Settings") + "</a>"
 
 
 def erpnext_installed() -> bool:

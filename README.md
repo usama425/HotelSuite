@@ -151,7 +151,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/HotelSuite --branch version-16
+bench get-app https://github.com/usama425/HotelSuite --branch version-15
 
 # install on any site (ERPNext is optional)
 bench --site your-site.local install-app hotel_suite
@@ -175,7 +175,7 @@ On install, HotelSuite creates:
 
 ## Getting started
 
-1. Open **HotelSuite** from the apps screen (the sidebar on v14), or go to `/desk/hotelsuite`.
+1. Open **HotelSuite** from the apps screen (the sidebar on v14), or go to `/app/hotelsuite`.
 2. To try everything at once, open **HotelSuite Settings** and click **Load Sample Data**. It builds a 30-room hotel with 5 room types, seasonal rates, VAT and a tourism levy, city tax, companies, 15 guests and 3 attendants. It then plays three days through the real flows: check-ins, charges, a minibar posting from housekeeping, payments, check-outs, a no-show, a cancellation and three night audits. You arrive on today's business date with arrivals waiting, a guest due out, guests in house, future bookings and a room out of order.
 3. For your own hotel: rename the **Hotel Property** details, add **Room Types** (occupancy, rack rate, amenities) and **Guest Rooms**, then **Hotel Taxes** on your **Charge Codes**.
 4. Give the **Best Available Rate** its seasons, and adjust the other rate plans and the **Cancellation Policies**.

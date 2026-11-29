@@ -44,8 +44,8 @@ frappe.ui.form.on("Night Audit", {
 					<p><b>${__("Closing {0}", [hotel.date(p.business_date)])}</b> · ${__("{0} guests in house; the next business date will be {1}.", [p.in_house, hotel.date(p.next_business_date)])}</p>
 					${p.blocking.length ? `<ul>${list(p.blocking, "text-danger")}</ul>` : `<p class="text-success">${__("Nothing stops the audit.")}</p>`}
 					${p.warnings.length ? `<ul>${list(p.warnings, "text-warning")}</ul>` : ""}
-					${rows(p.arrivals, (a) => `<li><a href="/desk/room-reservation/${encodeURIComponent(a.name)}">${hotel.escape(a.name)}</a> · ${hotel.escape(a.guest_name)} · ${__(a.status)} · ${__("arrival {0}", [hotel.date(a.arrival_date)])}</li>`)}
-					${rows(p.departures, (a) => `<li><a href="/desk/room-reservation/${encodeURIComponent(a.name)}">${hotel.escape(a.name)}</a> · ${hotel.escape(a.guest_name)} · ${__("due out {0}", [hotel.date(a.departure_date)])}</li>`)}
+					${rows(p.arrivals, (a) => `<li><a href="/app/room-reservation/${encodeURIComponent(a.name)}">${hotel.escape(a.name)}</a> · ${hotel.escape(a.guest_name)} · ${__(a.status)} · ${__("arrival {0}", [hotel.date(a.arrival_date)])}</li>`)}
+					${rows(p.departures, (a) => `<li><a href="/app/room-reservation/${encodeURIComponent(a.name)}">${hotel.escape(a.name)}</a> · ${hotel.escape(a.guest_name)} · ${__("due out {0}", [hotel.date(a.departure_date)])}</li>`)}
 				</div>`);
 		});
 	},

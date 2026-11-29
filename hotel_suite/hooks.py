@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "hotel_suite",
 		"logo": "/assets/hotel_suite/images/hotelsuite-logo.svg",
 		"title": "HotelSuite",
-		"route": "/desk/hotelsuite",
+		"route": "/app/hotelsuite",
 		"has_permission": "hotel_suite.utils.permissions.has_app_permission",
 	}
 ]
