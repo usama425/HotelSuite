@@ -1,0 +1,8 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2933;">
+	<h2 style="color: #0f766e; margin-bottom: 4px;">{{ _("Thank you for staying with us") }}</h2>
+	<p>{{ _("Dear {0},").format(doc.guest_name) }}</p>
+	<p>{{ _("Thank you for staying at {0} from {1} to {2}. Your invoice is attached.").format(hotel.property_name, frappe.format_value(doc.arrival_date, {"fieldtype": "Date"}), frappe.format_value(doc.departure_date, {"fieldtype": "Date"})) }}</p>
+	{% if folios | length > 1 %}<p style="color: #64748b; font-size: 13px;">{{ _("Your stay was billed on {0} folios.").format(folios | length) }}</p>{% endif %}
+	<p>{{ _("We hope to see you again soon.") }}</p>
+	<p style="color: #64748b; font-size: 13px;">{{ hotel.property_name }}{% if hotel.phone %} · {{ hotel.phone }}{% endif %}{% if hotel.email %} · {{ hotel.email }}{% endif %}</p>
+</div>

@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "room_type",
+  "from_date",
+  "to_date",
+  "rate",
+  "weekend_rate",
+  "extra_adult",
+  "extra_child",
+  "min_stay",
+  "stop_sell"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "room_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Room Type",
+   "options": "Room Type",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "From"
+  },
+  {
+   "columns": 1,
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "To"
+  },
+  {
+   "columns": 1,
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "description": "Empty = same as the rate.",
+   "fieldname": "weekend_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Weekend Rate"
+  },
+  {
+   "columns": 1,
+   "description": "Empty = the room type's price.",
+   "fieldname": "extra_adult",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Extra Adult"
+  },
+  {
+   "columns": 1,
+   "description": "Empty = the room type's price.",
+   "fieldname": "extra_child",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Extra Child"
+  },
+  {
+   "columns": 1,
+   "description": "Nights, for stays arriving in this period.",
+   "fieldname": "min_stay",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Min Stay"
+  },
+  {
+   "columns": 1,
+   "description": "Not sold on these dates.",
+   "fieldname": "stop_sell",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Closed"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Revenue Management",
+ "name": "Rate Plan Rate",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

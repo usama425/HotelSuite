@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HotelSuite">
+	<rect width="64" height="64" rx="14" fill="#0f766e"/>
+	<path d="M14 50V22l18-10 18 10v28" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+	<rect x="21" y="26" width="7" height="6" rx="1" fill="#ffffff"/>
+	<rect x="36" y="26" width="7" height="6" rx="1" fill="#ffffff"/>
+	<rect x="21" y="36" width="7" height="6" rx="1" fill="#ffffff"/>
+	<rect x="36" y="36" width="7" height="6" rx="1" fill="#ffffff"/>
+	<path d="M28 50v-5a4 4 0 0 1 8 0v5" fill="#fbbf24"/>
+	<path d="M10 50h44" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

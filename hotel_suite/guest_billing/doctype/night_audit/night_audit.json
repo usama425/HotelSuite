@@ -1,0 +1,469 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-09 10:00:00.000000",
+ "default_print_format": "HotelSuite Night Audit Report",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "property",
+  "business_date",
+  "column_break_1",
+  "next_business_date",
+  "audited_by",
+  "audit_mode",
+  "section_break_2",
+  "checks_html",
+  "section_break_3",
+  "total_rooms",
+  "out_of_order_rooms",
+  "available_rooms",
+  "column_break_4",
+  "rooms_sold",
+  "complimentary_rooms",
+  "in_house_guests",
+  "column_break_5",
+  "occupancy_percent",
+  "adr",
+  "revpar",
+  "section_break_6",
+  "arrivals",
+  "walk_ins",
+  "column_break_7",
+  "departures",
+  "early_departures",
+  "column_break_8",
+  "no_shows",
+  "cancellations",
+  "section_break_9",
+  "room_revenue",
+  "other_revenue",
+  "total_revenue",
+  "column_break_10",
+  "total_tax",
+  "total_payments",
+  "column_break_11",
+  "room_nights_posted",
+  "charges_posted",
+  "guest_ledger_balance",
+  "section_break_12",
+  "revenue_lines",
+  "section_break_13",
+  "payment_lines",
+  "section_break_14",
+  "notes",
+  "column_break_15",
+  "audit_log",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "NA-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "NA-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Hotel Property",
+   "reqd": 1
+  },
+  {
+   "description": "The property's open business day, closed by this audit.",
+   "fieldname": "business_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Business Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_business_date",
+   "fieldtype": "Date",
+   "label": "Next Business Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "audited_by",
+   "fieldtype": "Link",
+   "label": "Audited By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "default": "Manual",
+   "fieldname": "audit_mode",
+   "fieldtype": "Select",
+   "label": "Run",
+   "no_copy": 1,
+   "options": "Manual\nAutomatic",
+   "read_only": 1
+  },
+  {
+   "description": "Run the checks before submitting. Submitting posts the night's charges, applies the rules in HotelSuite Settings and opens the next business day. It cannot be undone.",
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Pre-Audit Checks"
+  },
+  {
+   "fieldname": "checks_html",
+   "fieldtype": "HTML",
+   "label": "Checks"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Rooms"
+  },
+  {
+   "fieldname": "total_rooms",
+   "fieldtype": "Int",
+   "label": "Rooms in the Hotel",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "out_of_order_rooms",
+   "fieldtype": "Int",
+   "label": "Out of Order",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "available_rooms",
+   "fieldtype": "Int",
+   "label": "Rooms to Sell",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rooms_sold",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Rooms Occupied",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "complimentary_rooms",
+   "fieldtype": "Int",
+   "label": "Complimentary",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_house_guests",
+   "fieldtype": "Int",
+   "label": "Guests In House",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "occupancy_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Occupancy",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "description": "Average daily rate: room revenue per paid room.",
+   "fieldname": "adr",
+   "fieldtype": "Currency",
+   "label": "ADR",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "description": "Room revenue per room to sell.",
+   "fieldname": "revpar",
+   "fieldtype": "Currency",
+   "label": "RevPAR",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Movement"
+  },
+  {
+   "fieldname": "arrivals",
+   "fieldtype": "Int",
+   "label": "Arrivals",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "walk_ins",
+   "fieldtype": "Int",
+   "label": "Of Which Walk-ins",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "departures",
+   "fieldtype": "Int",
+   "label": "Departures",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "early_departures",
+   "fieldtype": "Int",
+   "label": "Of Which Early",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_shows",
+   "fieldtype": "Int",
+   "label": "No-Shows",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancellations",
+   "fieldtype": "Int",
+   "label": "Cancellations",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Revenue"
+  },
+  {
+   "bold": 1,
+   "fieldname": "room_revenue",
+   "fieldtype": "Currency",
+   "label": "Room Revenue",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_revenue",
+   "fieldtype": "Currency",
+   "label": "Other Revenue",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_revenue",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Revenue (Net)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_tax",
+   "fieldtype": "Currency",
+   "label": "Tax",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_payments",
+   "fieldtype": "Currency",
+   "label": "Payments Taken",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "room_nights_posted",
+   "fieldtype": "Int",
+   "label": "Room Nights Posted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "charges_posted",
+   "fieldtype": "Int",
+   "label": "Charges Posted by the Audit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "guest_ledger_balance",
+   "fieldtype": "Currency",
+   "label": "Open Folio Balances",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Revenue by Charge"
+  },
+  {
+   "fieldname": "revenue_lines",
+   "fieldtype": "Table",
+   "label": "Revenue",
+   "options": "Night Audit Revenue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Payments"
+  },
+  {
+   "fieldname": "payment_lines",
+   "fieldtype": "Table",
+   "label": "Payments",
+   "options": "Night Audit Payment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "audit_log",
+   "fieldtype": "Small Text",
+   "label": "Audit Log",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Night Audit",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Guest Billing",
+ "name": "Night Audit",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Night Auditor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "business_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "business_date",
+ "track_changes": 1
+}

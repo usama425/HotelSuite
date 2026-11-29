@@ -1,0 +1,13 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2933;">
+	<h2 style="color: #0f766e; margin-bottom: 4px;">{{ _("See you soon!") }}</h2>
+	<p>{{ _("Dear {0},").format(doc.guest_name) }}</p>
+	<p>{{ _("Your stay at {0} starts on {1}. Check-in is from {2}.").format(hotel.property_name, frappe.format_value(doc.arrival_date, {"fieldtype": "Date"}), short_time(hotel.check_in_time)) }}</p>
+	<p>{{ _("Check in online now: send us your ID details and arrival time and skip the queue at the desk.") }}</p>
+	{% if manage_url %}<p><a href="{{ manage_url }}" style="background: #0f766e; color: #fff; padding: 9px 16px; border-radius: 6px; text-decoration: none;">{{ _("Check in online") }}</a></p>{% endif %}
+	<table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Reference") }}</td><td><b>{{ doc.name }}</b></td></tr>
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Room") }}</td><td>{{ doc.room_type }} · {{ doc.nights }} {{ _("nights") }}</td></tr>
+		{% if hotel.address %}<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Address") }}</td><td>{{ hotel.address | replace("\n", ", ") }}{% if hotel.city %}, {{ hotel.city }}{% endif %}</td></tr>{% endif %}
+	</table>
+	<p style="color: #64748b; font-size: 13px;">{{ hotel.property_name }}{% if hotel.phone %} · {{ hotel.phone }}{% endif %}</p>
+</div>

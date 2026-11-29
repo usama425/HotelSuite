@@ -1,0 +1,198 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="hs-web">
+	<h1>{{ _("Book a Room") }}</h1>
+	{% if not enabled or not properties %}
+	<div class="hs-web__card">{{ _("Online booking is not available right now. Please contact the hotel.") }}</div>
+	{% else %}
+	{% set hotel = properties[0] %}
+	<p class="hs-web__lead">{% if properties | length == 1 %}{{ hotel.property_name }}{% if hotel.city %}, {{ hotel.city }}{% endif %} · {% endif %}{{ _("Check-in from {0}, check-out by {1}.").format(hotel.check_in, hotel.check_out) }}</p>
+	<form class="hs-web__card hs-search" autocomplete="on">
+		<div class="hs-web__grid">
+			{% if properties | length > 1 %}
+			<label>{{ _("Hotel") }}
+				<select name="property" class="form-control">{% for p in properties %}<option value="{{ p.name | e }}">{{ p.property_name | e }}{% if p.city %} · {{ p.city | e }}{% endif %}</option>{% endfor %}</select>
+			</label>
+			{% else %}<input type="hidden" name="property" value="{{ hotel.name | e }}">{% endif %}
+			<label>{{ _("Arrival") }}<input type="date" name="arrival" class="form-control" min="{{ min_date }}" max="{{ max_date }}" value="{{ min_date }}" required></label>
+			<label>{{ _("Departure") }}<input type="date" name="departure" class="form-control" min="{{ default_departure }}" value="{{ default_departure }}" required></label>
+			<label>{{ _("Adults") }}<select name="adults" class="form-control">{% for n in range(1, 7) %}<option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+			<label>{{ _("Children") }}<select name="children" class="form-control">{% for n in range(0, 5) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select></label>
+		</div>
+		<div style="margin-top:14px"><button type="submit" class="btn btn-primary">{{ _("Show Rooms") }}</button></div>
+	</form>
+	<div class="hs-results"></div>
+	<form class="hs-web__card hs-guest" hidden autocomplete="on">
+		<h3>{{ _("Your Details") }}</h3>
+		<p class="hs-choice"></p>
+		<div class="hs-web__grid">
+			<label>{{ _("First Name") }}<input name="first_name" class="form-control" maxlength="60" required></label>
+			<label>{{ _("Last Name") }}<input name="last_name" class="form-control" maxlength="60" required></label>
+			<label>{{ _("Email") }}<input name="email" type="email" class="form-control" maxlength="120" required></label>
+			<label>{{ _("Phone") }}<input name="phone" type="tel" class="form-control" maxlength="30" required></label>
+			<label>{{ _("Country") }}<select name="country" class="form-control"><option value=""></option>{% for c in countries %}<option value="{{ c | e }}">{{ c | e }}</option>{% endfor %}</select></label>
+			<label>{{ _("Arrival Time (Approx.)") }}<input name="eta" type="time" class="form-control"></label>
+		</div>
+		<label style="margin-top:10px">{{ _("Requests (bed type, late arrival, allergies...)") }}<textarea name="special_requests" class="form-control" rows="2" maxlength="1000"></textarea></label>
+		{% if terms %}<p class="hs-web__muted">{{ terms | e }}</p>{% endif %}
+		<div style="margin-top:12px">
+			<button type="submit" class="btn btn-primary">{{ _("Confirm Booking") }}</button>
+			<button type="button" class="btn btn-default hs-back">{{ _("Back to Rooms") }}</button>
+		</div>
+	</form>
+	<div class="hs-web__card hs-done" hidden></div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{%- set messages = {
+	"searching": _("Looking for rooms..."),
+	"none": _("No rooms are free for these dates. Try other dates or contact us."),
+	"nights": _("nights"),
+	"total": _("total"),
+	"per_night": _("per night on average"),
+	"book": _("Book"),
+	"left": _("Only {0} left"),
+	"refundable": _("Free cancellation"),
+	"non_refundable": _("Non-refundable"),
+	"deposit": _("Deposit"),
+	"up_to": _("Up to {0} guests"),
+	"confirmed": _("Your booking is confirmed"),
+	"received": _("We have your request"),
+	"will_confirm": _("We will confirm your booking shortly by email."),
+	"see_you": _("A confirmation is on its way to your inbox."),
+	"reference": _("Reference"),
+	"manage": _("View, check in online or cancel your booking"),
+	"dates": _("Departure must be after arrival."),
+} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	const search = document.querySelector(".hs-search");
+	if (!search) return;
+	const results = document.querySelector(".hs-results");
+	const guest = document.querySelector(".hs-guest");
+	const done = document.querySelector(".hs-done");
+	const escape = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+	const money = (v) => (window.format_currency ? format_currency(v) : Number(v || 0).toFixed(2));
+	const val = (form, name) => (form.elements[name] ? form.elements[name].value : "");
+	let stay = null;
+	let choice = null;
+
+	search.elements.arrival.addEventListener("change", () => {
+		const a = search.elements.arrival.value;
+		const next = a ? new Date(new Date(a).getTime() + 86400000).toISOString().slice(0, 10) : "";
+		search.elements.departure.min = next;
+		if (!search.elements.departure.value || search.elements.departure.value <= a) search.elements.departure.value = next;
+	});
+
+	search.addEventListener("submit", (e) => {
+		e.preventDefault();
+		if (val(search, "departure") <= val(search, "arrival")) {
+			results.innerHTML = `<div class="hs-web__card hs-web__error">${escape(T.dates)}</div>`;
+			return;
+		}
+		stay = { property: val(search, "property"), arrival: val(search, "arrival"), departure: val(search, "departure"), adults: val(search, "adults"), children: val(search, "children") };
+		guest.hidden = true;
+		results.innerHTML = `<div class="hs-web__card hs-web__muted">${escape(T.searching)}</div>`;
+		frappe.call({
+			method: "hotel_suite.guest_api.search_rooms",
+			args: stay,
+			callback(r) {
+				const data = r.message || {};
+				const rooms = data.rooms || [];
+				if (!rooms.length) {
+					results.innerHTML = `<div class="hs-web__card">${escape(T.none)}</div>`;
+					return;
+				}
+				results.innerHTML =
+					rooms
+						.map((room) => {
+							const offers = room.offers
+								.map(
+									(o, i) => `<div class="hs-offer">
+										<div><div class="hs-offer__name">${escape(o.rate_plan)} <span class="hs-tag ${o.refundable ? "hs-tag--ok" : "hs-tag--warn"}">${escape(o.refundable ? T.refundable : T.non_refundable)}</span></div>
+											<div class="hs-web__muted">${escape(o.meal_plan)}${o.deposit ? ` · ${escape(T.deposit)} ${escape(money(o.deposit))}` : ""}</div>
+											<div class="hs-offer__policy">${escape(o.policy)}</div></div>
+										<div class="hs-offer__price"><b>${escape(money(o.total))}</b> <span class="hs-web__muted">${escape(T.total)}</span><br>
+											<span class="hs-web__muted">${escape(money(o.average))} ${escape(T.per_night)}</span><br>
+											<button class="btn btn-primary btn-sm" data-room="${escape(room.room_type)}" data-offer="${i}">${escape(T.book)}</button></div>
+									</div>`
+								)
+								.join("");
+							return `<div class="hs-web__card hs-room">
+								<div>${room.image ? `<img class="hs-room__image" src="${escape(room.image)}" alt="">` : `<div class="hs-room__image"></div>`}</div>
+								<div><p class="hs-room__title">${escape(room.room_type)}</p>
+									<p class="hs-room__facts">${escape(room.bed_type || "")}${room.size_sqm ? ` · ${escape(room.size_sqm)} m²` : ""} · ${escape(T.up_to.replace("{0}", room.max_occupancy))}
+										${room.left ? ` · <span class="hs-room__left">${escape(T.left.replace("{0}", room.left))}</span>` : ""}</p>
+									${room.description ? `<p>${escape(room.description)}</p>` : ""}
+									<div class="hs-room__amenities">${(room.amenities || []).map((a) => `<span>${escape(a)}</span>`).join("")}</div>
+									${offers}</div>
+							</div>`;
+						})
+						.join("") + (data.city_tax ? `<p class="hs-web__muted">${escape(data.city_tax)}</p>` : "");
+				results.rooms = rooms;
+				results.nights = data.nights;
+			},
+		});
+	});
+
+	results.addEventListener("click", (e) => {
+		const btn = e.target.closest("[data-offer]");
+		if (!btn) return;
+		const room = (results.rooms || []).find((r) => r.room_type === btn.dataset.room);
+		const offer = room && room.offers[Number(btn.dataset.offer)];
+		if (!offer) return;
+		choice = { room_type: room.room_type, rate_plan: offer.rate_plan, total: offer.total };
+		guest.querySelector(".hs-choice").innerHTML = `<b>${escape(room.room_type)}</b> · ${escape(offer.rate_plan)} · ${escape(stay.arrival)} → ${escape(stay.departure)} (${escape(results.nights)} ${escape(T.nights)}) · <b>${escape(money(offer.total))}</b>`;
+		results.hidden = true;
+		search.hidden = true;
+		guest.hidden = false;
+		guest.scrollIntoView({ behavior: "smooth" });
+	});
+
+	guest.querySelector(".hs-back").addEventListener("click", () => {
+		guest.hidden = true;
+		results.hidden = false;
+		search.hidden = false;
+	});
+
+	guest.addEventListener("submit", (e) => {
+		e.preventDefault();
+		if (!choice) return;
+		frappe.call({
+			method: "hotel_suite.guest_api.book_room",
+			type: "POST",
+			freeze: true,
+			args: {
+				...stay,
+				room_type: choice.room_type,
+				rate_plan: choice.rate_plan,
+				quoted_total: choice.total,
+				first_name: val(guest, "first_name"),
+				last_name: val(guest, "last_name"),
+				email: val(guest, "email"),
+				phone: val(guest, "phone"),
+				country: val(guest, "country"),
+				eta: val(guest, "eta"),
+				special_requests: val(guest, "special_requests"),
+			},
+			callback(r) {
+				if (!r.message) return;
+				const b = r.message;
+				const confirmed = b.status === "Confirmed";
+				done.innerHTML = `<h3>${escape(confirmed ? T.confirmed : T.received)}</h3>
+					<p>${escape(T.reference)} <b>${escape(b.reference)}</b> · ${escape(b.arrival)} → ${escape(b.departure)} (${escape(b.nights)} ${escape(T.nights)}) · <b>${escape(money(b.total))}</b></p>
+					<p>${escape(confirmed ? T.see_you : T.will_confirm)}</p>
+					<p><a class="btn btn-default" href="${escape(b.manage_url)}">${escape(T.manage)}</a></p>`;
+				guest.hidden = true;
+				done.hidden = false;
+				done.scrollIntoView({ behavior: "smooth" });
+			},
+		});
+	});
+});
+</script>
+{% endblock %}

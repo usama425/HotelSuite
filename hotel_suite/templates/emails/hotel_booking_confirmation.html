@@ -1,0 +1,22 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2933;">
+	<h2 style="color: #0f766e; margin-bottom: 4px;">
+		{% if doc.status == "Tentative" %}{{ _("We have your booking request") }}{% else %}{{ _("Your booking is confirmed") }}{% endif %}
+	</h2>
+	<p>{{ _("Dear {0},").format(doc.guest_name) }}</p>
+	<p>
+		{% if doc.status == "Tentative" %}{{ _("Thank you for choosing {0}. We will confirm your booking shortly.").format(hotel.property_name) }}
+		{% else %}{{ _("Thank you for choosing {0}. We look forward to welcoming you.").format(hotel.property_name) }}{% endif %}
+	</p>
+	<table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Reference") }}</td><td><b>{{ doc.name }}</b></td></tr>
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Arrival") }}</td><td>{{ frappe.format_value(doc.arrival_date, {"fieldtype": "Date"}) }} · {{ _("from") }} {{ short_time(hotel.check_in_time) }}</td></tr>
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Departure") }}</td><td>{{ frappe.format_value(doc.departure_date, {"fieldtype": "Date"}) }} · {{ _("by") }} {{ short_time(hotel.check_out_time) }}</td></tr>
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Room") }}</td><td>{{ doc.room_type }} · {{ doc.nights }} {{ _("nights") }} · {{ doc.adults }} {{ _("adults") }}{% if doc.children %}, {{ doc.children }} {{ _("children") }}{% endif %}</td></tr>
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Rate") }}</td><td>{{ doc.rate_plan }}{% if doc.meal_plan %} · {{ _(doc.meal_plan) }}{% endif %}</td></tr>
+		<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Stay Total") }}</td><td><b>{{ frappe.format_value(doc.estimated_total, {"fieldtype": "Currency"}) }}</b></td></tr>
+		{% if doc.deposit_required %}<tr><td style="padding: 4px 0; color: #64748b;">{{ _("Deposit") }}</td><td>{{ frappe.format_value(doc.deposit_required, {"fieldtype": "Currency"}) }}{% if doc.deposit_due_date %} · {{ _("due by") }} {{ frappe.format_value(doc.deposit_due_date, {"fieldtype": "Date"}) }}{% endif %}</td></tr>{% endif %}
+	</table>
+	{% if doc.policy_summary %}<p style="color: #64748b; font-size: 13px;">{{ doc.policy_summary }}</p>{% endif %}
+	{% if manage_url %}<p><a href="{{ manage_url }}" style="background: #0f766e; color: #fff; padding: 9px 16px; border-radius: 6px; text-decoration: none;">{{ _("View or manage your booking") }}</a></p>{% endif %}
+	<p style="color: #64748b; font-size: 13px;">{{ hotel.property_name }}{% if hotel.phone %} · {{ hotel.phone }}{% endif %}{% if hotel.email %} · {{ hotel.email }}{% endif %}</p>
+</div>

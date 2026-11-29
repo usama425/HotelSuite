@@ -1,0 +1,101 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="hs-web">
+	<h1>{{ _("Your Booking") }}</h1>
+	{% if not booking %}
+	<div class="hs-web__card">{{ _("We could not find this booking. Please use the link in your confirmation email, or contact the hotel.") }}</div>
+	{% else %}
+	{% set b = booking %}
+	<div class="hs-web__card">
+		<p><span class="hs-status hs-status--{{ b.status | lower | replace(' ', '-') }}">{{ _(b.status) }}</span> · {{ _("Reference") }} <b>{{ b.reference }}</b></p>
+		<div class="hs-summary">
+			<div><span>{{ _("Guest") }}</span>{{ b.guest_name }}</div>
+			<div><span>{{ _("Arrival") }}</span>{{ b.arrival }} · {{ _("from") }} {{ b.hotel.check_in }}</div>
+			<div><span>{{ _("Departure") }}</span>{{ b.departure }} · {{ _("by") }} {{ b.hotel.check_out }}</div>
+			<div><span>{{ _("Room") }}</span>{{ b.room_type }} · {{ b.nights }} {{ _("nights") }}</div>
+			<div><span>{{ _("Guests") }}</span>{{ b.adults }} {{ _("adults") }}{% if b.children %}, {{ b.children }} {{ _("children") }}{% endif %}</div>
+			<div><span>{{ _("Rate") }}</span>{{ b.rate_plan }} · {{ _(b.meal_plan or "") }}</div>
+			<div><span>{{ _("Stay Total") }}</span><b>{{ frappe.format_value(b.total, {"fieldtype": "Currency"}) }}</b></div>
+			{% if b.deposit %}<div><span>{{ _("Deposit") }}</span>{{ frappe.format_value(b.deposit, {"fieldtype": "Currency"}) }} ({{ _("paid") }} {{ frappe.format_value(b.paid, {"fieldtype": "Currency"}) }})</div>{% endif %}
+		</div>
+		{% if b.policy %}<p class="hs-web__muted">{{ b.policy }}</p>{% endif %}
+		<p class="hs-web__muted">{{ b.hotel.name }}{% if b.hotel.address %} · {{ b.hotel.address | replace("\n", ", ") }}{% endif %}{% if b.hotel.phone %} · {{ b.hotel.phone }}{% endif %}{% if b.hotel.email %} · {{ b.hotel.email }}{% endif %}</p>
+	</div>
+
+	{% if b.checked_in_online %}
+	<div class="hs-web__card">{{ _("You have checked in online. See you soon!") }}</div>
+	{% elif b.can_check_in %}
+	<form class="hs-web__card hs-checkin">
+		<h3>{{ _("Check In Online") }}</h3>
+		<p class="hs-web__muted">{{ _("Save time at the desk: send us your ID details before you arrive.") }}</p>
+		<div class="hs-web__grid">
+			<label>{{ _("Document") }}<select name="id_type" class="form-control" required><option value=""></option>{% for t in id_types %}<option value="{{ t }}">{{ _(t) }}</option>{% endfor %}</select></label>
+			<label>{{ _("Document Number") }}<input name="id_number" class="form-control" maxlength="40" required></label>
+			<label>{{ _("Expires On") }}<input name="id_expiry" type="date" class="form-control"></label>
+			<label>{{ _("Nationality") }}<select name="nationality" class="form-control"><option value=""></option>{% for c in countries %}<option value="{{ c | e }}">{{ c | e }}</option>{% endfor %}</select></label>
+			<label>{{ _("Country of Residence") }}<select name="country" class="form-control"><option value=""></option>{% for c in countries %}<option value="{{ c | e }}">{{ c | e }}</option>{% endfor %}</select></label>
+			<label>{{ _("Arrival Time (Approx.)") }}<input name="eta" type="time" class="form-control"></label>
+		</div>
+		<label style="margin-top:10px">{{ _("Home Address") }}<textarea name="address" class="form-control" rows="2" maxlength="300"></textarea></label>
+		<div style="margin-top:12px"><button type="submit" class="btn btn-primary">{{ _("Send") }}</button></div>
+	</form>
+	{% endif %}
+
+	{% if b.can_cancel %}
+	<div class="hs-web__card">
+		<h3>{{ _("Cancel the Booking") }}</h3>
+		<p>{% if b.cancellation_fee %}{{ _("Cancelling now costs {0}.").format(frappe.format_value(b.cancellation_fee, {"fieldtype": "Currency"})) }}{% else %}{{ _("You can cancel free of charge now.") }}{% endif %}</p>
+		<label>{{ _("Reason (optional)") }}<input class="form-control hs-cancel-reason" maxlength="500"></label>
+		<div style="margin-top:12px"><button type="button" class="btn btn-danger hs-cancel">{{ _("Cancel My Booking") }}</button></div>
+	</div>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if booking %}
+{%- set messages = {"sure": _("Cancel this booking?"), "thanks": _("Thank you, see you soon!")} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	const token = {{ token | tojson }};
+	const checkin = document.querySelector(".hs-checkin");
+	if (checkin) {
+		checkin.addEventListener("submit", (e) => {
+			e.preventDefault();
+			const v = (n) => checkin.elements[n].value;
+			frappe.call({
+				method: "hotel_suite.guest_api.online_check_in",
+				type: "POST",
+				freeze: true,
+				args: { token, id_type: v("id_type"), id_number: v("id_number"), id_expiry: v("id_expiry"), nationality: v("nationality"), country: v("country"), eta: v("eta"), address: v("address") },
+				callback(r) {
+					if (r.message) {
+						frappe.msgprint(T.thanks);
+						setTimeout(() => window.location.reload(), 1200);
+					}
+				},
+			});
+		});
+	}
+	const cancel = document.querySelector(".hs-cancel");
+	if (cancel) {
+		cancel.addEventListener("click", () => {
+			if (!window.confirm(T.sure)) return;
+			frappe.call({
+				method: "hotel_suite.guest_api.cancel_booking",
+				type: "POST",
+				freeze: true,
+				args: { token, reason: document.querySelector(".hs-cancel-reason").value },
+				callback(r) {
+					if (r.message) window.location.reload();
+				},
+			});
+		});
+	}
+});
+</script>
+{% endif %}
+{% endblock %}

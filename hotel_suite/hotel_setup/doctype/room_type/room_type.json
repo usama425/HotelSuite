@@ -1,0 +1,289 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:room_type_name",
+ "creation": "2026-11-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "room_type_name",
+  "type_code",
+  "is_active",
+  "column_break_1",
+  "bed_type",
+  "size_sqm",
+  "sort_order",
+  "section_break_2",
+  "base_occupancy",
+  "max_adults",
+  "column_break_3",
+  "max_children",
+  "max_occupancy",
+  "section_break_4",
+  "rack_rate",
+  "column_break_5",
+  "extra_adult_rate",
+  "extra_child_rate",
+  "column_break_6",
+  "overbooking_limit",
+  "total_rooms",
+  "section_break_7",
+  "show_online",
+  "amenities",
+  "column_break_8",
+  "image",
+  "section_break_9",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "room_type_name",
+   "fieldtype": "Data",
+   "label": "Room Type",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "type_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Queen",
+   "fieldname": "bed_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Beds",
+   "options": "King\nQueen\nDouble\nTwin\nSingle\nKing and Sofa Bed\nBunk Beds"
+  },
+  {
+   "fieldname": "size_sqm",
+   "fieldtype": "Float",
+   "label": "Size (m²)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Display Order"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Occupancy"
+  },
+  {
+   "default": "2",
+   "fieldname": "base_occupancy",
+   "fieldtype": "Int",
+   "label": "Guests Included in the Rate",
+   "reqd": 1
+  },
+  {
+   "default": "2",
+   "fieldname": "max_adults",
+   "fieldtype": "Int",
+   "label": "Max Adults",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "max_children",
+   "fieldtype": "Int",
+   "label": "Max Children"
+  },
+  {
+   "default": "3",
+   "fieldname": "max_occupancy",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Max Guests",
+   "reqd": 1
+  },
+  {
+   "description": "Used when a rate plan has no rate for this room type.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "rack_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rack Rate (per Night)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "extra_adult_rate",
+   "fieldtype": "Currency",
+   "label": "Extra Adult (per Night)"
+  },
+  {
+   "fieldname": "extra_child_rate",
+   "fieldtype": "Currency",
+   "label": "Extra Child (per Night)"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Rooms of this type the front desk may sell beyond what is free. Online bookings never overbook.",
+   "fieldname": "overbooking_limit",
+   "fieldtype": "Int",
+   "label": "Overbooking Allowed (Rooms)"
+  },
+  {
+   "fieldname": "total_rooms",
+   "fieldtype": "Int",
+   "label": "Rooms",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Booking Page"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_online",
+   "fieldtype": "Check",
+   "label": "Show on the Booking Page"
+  },
+  {
+   "fieldname": "amenities",
+   "fieldtype": "Table MultiSelect",
+   "label": "Amenities",
+   "options": "Room Type Amenity"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hotel Setup",
+ "name": "Room Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Night Auditor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Housekeeping Supervisor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Room Attendant",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "type_code",
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

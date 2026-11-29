@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "stay_date",
+  "room_type",
+  "rate",
+  "package_amount",
+  "posted",
+  "folio"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "stay_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Night Of",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "room_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Room Type",
+   "options": "Room Type",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "package_amount",
+   "fieldtype": "Currency",
+   "label": "Packages on Top",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "posted",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Posted",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "folio",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Folio",
+   "options": "Guest Folio",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Front Office",
+ "name": "Reservation Night",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

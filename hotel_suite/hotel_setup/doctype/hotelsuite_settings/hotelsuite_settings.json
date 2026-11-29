@@ -1,0 +1,529 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "default_property",
+  "column_break_3",
+  "rates_include_tax",
+  "section_break_4",
+  "room_charge_code",
+  "cancellation_charge_code",
+  "column_break_5",
+  "city_tax_charge_code",
+  "city_tax_amount",
+  "city_tax_basis",
+  "tab_break_6",
+  "section_break_7",
+  "require_id_at_check_in",
+  "column_break_8",
+  "require_deposit_at_check_in",
+  "section_break_9",
+  "email_folio_on_check_out",
+  "section_break_10",
+  "default_rate_plan",
+  "default_cancellation_policy",
+  "column_break_11",
+  "tentative_hold_days",
+  "max_stay_nights",
+  "column_break_12",
+  "weekend_nights",
+  "tab_break_13",
+  "section_break_14",
+  "allow_online_booking",
+  "auto_confirm_online",
+  "allow_online_cancellation",
+  "column_break_15",
+  "online_days_ahead",
+  "same_day_until",
+  "max_online_nights",
+  "column_break_16",
+  "pre_arrival_days",
+  "section_break_17",
+  "booking_terms",
+  "tab_break_18",
+  "section_break_19",
+  "auto_night_audit",
+  "auto_audit_time",
+  "column_break_20",
+  "earliest_audit_time",
+  "section_break_21",
+  "auto_no_show",
+  "due_out_action",
+  "column_break_22",
+  "mark_occupied_rooms_dirty",
+  "create_housekeeping_tasks",
+  "tab_break_23",
+  "section_break_24",
+  "inspection_required",
+  "stayover_every_nights",
+  "auto_assign_tasks",
+  "column_break_25",
+  "departure_credits",
+  "stayover_credits",
+  "max_credits_per_attendant",
+  "section_break_26",
+  "departure_checklist",
+  "column_break_27",
+  "stayover_checklist"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Property"
+  },
+  {
+   "description": "Used when a document does not name its property.",
+   "fieldname": "default_property",
+   "fieldtype": "Link",
+   "label": "Default Property",
+   "options": "Hotel Property"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "rates_include_tax",
+   "fieldtype": "Check",
+   "label": "Rates and Prices Include Tax"
+  },
+  {
+   "description": "Used when the night audit and the front desk post charges.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Charge Codes"
+  },
+  {
+   "fieldname": "room_charge_code",
+   "fieldtype": "Link",
+   "label": "Room Charge",
+   "options": "Charge Code"
+  },
+  {
+   "fieldname": "cancellation_charge_code",
+   "fieldtype": "Link",
+   "label": "Cancellation and No-Show Fees",
+   "options": "Charge Code"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city_tax_charge_code",
+   "fieldtype": "Link",
+   "label": "City Tax",
+   "options": "Charge Code"
+  },
+  {
+   "description": "0 = no city tax.",
+   "fieldname": "city_tax_amount",
+   "fieldtype": "Currency",
+   "label": "City Tax Amount"
+  },
+  {
+   "default": "Per Person per Night",
+   "fieldname": "city_tax_basis",
+   "fieldtype": "Select",
+   "label": "City Tax Is Charged",
+   "options": "Per Person per Night\nPer Adult per Night\nPer Room per Night"
+  },
+  {
+   "fieldname": "tab_break_6",
+   "fieldtype": "Tab Break",
+   "label": "Front Desk"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Check-in"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_id_at_check_in",
+   "fieldtype": "Check",
+   "label": "Require the Guest's ID Document at Check-in"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_deposit_at_check_in",
+   "fieldtype": "Check",
+   "label": "Require the Deposit Before Check-in"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Check-out"
+  },
+  {
+   "default": "1",
+   "fieldname": "email_folio_on_check_out",
+   "fieldtype": "Check",
+   "label": "Email the Folio to the Guest at Check-out"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Reservations"
+  },
+  {
+   "fieldname": "default_rate_plan",
+   "fieldtype": "Link",
+   "label": "Default Rate Plan",
+   "options": "Rate Plan"
+  },
+  {
+   "fieldname": "default_cancellation_policy",
+   "fieldtype": "Link",
+   "label": "Default Cancellation Policy",
+   "options": "Cancellation Policy"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "fieldname": "tentative_hold_days",
+   "fieldtype": "Int",
+   "label": "Hold Tentative Bookings For (Days)"
+  },
+  {
+   "default": "60",
+   "fieldname": "max_stay_nights",
+   "fieldtype": "Int",
+   "label": "Longest Stay (Nights)"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Friday\nSaturday",
+   "description": "One day per line. Rate plans can price these nights differently.",
+   "fieldname": "weekend_nights",
+   "fieldtype": "Small Text",
+   "label": "Weekend Nights"
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Online Booking"
+  },
+  {
+   "description": "Guests book at <b>/book-a-room</b> and manage their booking from the link in their confirmation email (<b>/my-booking</b>).",
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Booking Engine"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_online_booking",
+   "fieldtype": "Check",
+   "label": "Accept Online Bookings"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_confirm_online",
+   "fieldtype": "Check",
+   "label": "Confirm Online Bookings Automatically"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_online_cancellation",
+   "fieldtype": "Check",
+   "label": "Guests Can Cancel Online"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "365",
+   "fieldname": "online_days_ahead",
+   "fieldtype": "Int",
+   "label": "Bookable Days Ahead"
+  },
+  {
+   "default": "20:00:00",
+   "fieldname": "same_day_until",
+   "fieldtype": "Time",
+   "label": "Same-Day Bookings Until"
+  },
+  {
+   "default": "21",
+   "fieldname": "max_online_nights",
+   "fieldtype": "Int",
+   "label": "Longest Online Stay (Nights)"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "description": "Invites the guest to check in online. 0 turns it off.",
+   "fieldname": "pre_arrival_days",
+   "fieldtype": "Int",
+   "label": "Pre-Arrival Email (Days Before Arrival)"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "booking_terms",
+   "fieldtype": "Small Text",
+   "label": "Booking Terms (Shown to Guests)"
+  },
+  {
+   "fieldname": "tab_break_18",
+   "fieldtype": "Tab Break",
+   "label": "Night Audit"
+  },
+  {
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_night_audit",
+   "fieldtype": "Check",
+   "label": "Run the Night Audit Automatically"
+  },
+  {
+   "default": "03:00:00",
+   "depends_on": "auto_night_audit",
+   "description": "After midnight: the automatic audit closes the business day that has just ended.",
+   "fieldname": "auto_audit_time",
+   "fieldtype": "Time",
+   "label": "Run It At"
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "20:00:00",
+   "description": "A manual audit of today's business day cannot start before this time.",
+   "fieldname": "earliest_audit_time",
+   "fieldtype": "Time",
+   "label": "Earliest Time to Close Today"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "default": "1",
+   "description": "Otherwise the audit stops until they are checked in or cancelled.",
+   "fieldname": "auto_no_show",
+   "fieldtype": "Check",
+   "label": "Mark Arrivals That Did Not Come as No-Show"
+  },
+  {
+   "default": "Stop the Audit",
+   "fieldname": "due_out_action",
+   "fieldtype": "Select",
+   "label": "Guests Due Out but Still In House",
+   "options": "Stop the Audit\nExtend Their Stay by One Night"
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "mark_occupied_rooms_dirty",
+   "fieldtype": "Check",
+   "label": "Mark Occupied Rooms Dirty"
+  },
+  {
+   "default": "1",
+   "fieldname": "create_housekeeping_tasks",
+   "fieldtype": "Check",
+   "label": "Create the Next Day's Housekeeping Tasks"
+  },
+  {
+   "fieldname": "tab_break_23",
+   "fieldtype": "Tab Break",
+   "label": "Housekeeping"
+  },
+  {
+   "fieldname": "section_break_24",
+   "fieldtype": "Section Break",
+   "label": "Cleaning"
+  },
+  {
+   "default": "0",
+   "description": "When off, a clean room is ready to sell; inspections are optional.",
+   "fieldname": "inspection_required",
+   "fieldtype": "Check",
+   "label": "Rooms Must Be Inspected Before Check-in"
+  },
+  {
+   "default": "1",
+   "description": "0 = only when the guest asks.",
+   "fieldname": "stayover_every_nights",
+   "fieldtype": "Int",
+   "label": "Clean Occupied Rooms Every (Nights)"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_assign_tasks",
+   "fieldtype": "Check",
+   "label": "Share New Tasks Between Attendants on Duty"
+  },
+  {
+   "fieldname": "column_break_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "departure_credits",
+   "fieldtype": "Float",
+   "label": "Credits for a Departure Clean",
+   "precision": "2"
+  },
+  {
+   "default": "0.5",
+   "fieldname": "stayover_credits",
+   "fieldtype": "Float",
+   "label": "Credits for a Stayover Clean",
+   "precision": "2"
+  },
+  {
+   "default": "14",
+   "fieldname": "max_credits_per_attendant",
+   "fieldtype": "Float",
+   "label": "Credits per Attendant per Day",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_26",
+   "fieldtype": "Section Break",
+   "label": "Checklists"
+  },
+  {
+   "default": "Strip and remake the beds\nClean the bathroom\nRestock amenities\nCheck the minibar\nVacuum the floor\nCheck for lost property",
+   "fieldname": "departure_checklist",
+   "fieldtype": "Small Text",
+   "label": "Departure Clean"
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Make the beds\nReplace used towels\nEmpty the bins\nRestock amenities\nCheck the minibar",
+   "fieldname": "stayover_checklist",
+   "fieldtype": "Small Text",
+   "label": "Stayover Clean"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hotel Setup",
+ "name": "HotelSuite Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Night Auditor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Housekeeping Supervisor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Room Attendant",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

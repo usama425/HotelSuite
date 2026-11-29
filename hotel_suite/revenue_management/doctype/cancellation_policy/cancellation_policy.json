@@ -1,0 +1,214 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:policy_name",
+ "creation": "2026-11-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "policy_name",
+  "is_active",
+  "column_break_1",
+  "non_refundable",
+  "section_break_2",
+  "free_cancellation_hours",
+  "column_break_3",
+  "late_cancellation_fee",
+  "late_cancellation_value",
+  "section_break_4",
+  "no_show_fee",
+  "column_break_5",
+  "no_show_value",
+  "section_break_6",
+  "deposit_rule",
+  "deposit_value",
+  "column_break_7",
+  "deposit_due_days",
+  "section_break_8",
+  "summary"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_name",
+   "fieldtype": "Data",
+   "label": "Policy",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Any cancellation or no-show is charged the full stay.",
+   "fieldname": "non_refundable",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Non-Refundable"
+  },
+  {
+   "depends_on": "eval:!doc.non_refundable",
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Cancellation"
+  },
+  {
+   "default": "48",
+   "description": "Counted back from the check-in time on the arrival day.",
+   "fieldname": "free_cancellation_hours",
+   "fieldtype": "Int",
+   "label": "Free Cancellation Until (Hours Before Arrival)"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "First Night",
+   "fieldname": "late_cancellation_fee",
+   "fieldtype": "Select",
+   "label": "Late Cancellation Fee",
+   "options": "First Night\nPercent of Stay\nFull Stay\nFixed Amount\nNo Charge"
+  },
+  {
+   "depends_on": "eval:['Percent of Stay','Fixed Amount'].includes(doc.late_cancellation_fee)",
+   "fieldname": "late_cancellation_value",
+   "fieldtype": "Float",
+   "label": "Percent / Amount"
+  },
+  {
+   "depends_on": "eval:!doc.non_refundable",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "No-Show"
+  },
+  {
+   "default": "First Night",
+   "fieldname": "no_show_fee",
+   "fieldtype": "Select",
+   "label": "No-Show Fee",
+   "options": "First Night\nPercent of Stay\nFull Stay\nFixed Amount\nNo Charge"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:['Percent of Stay','Fixed Amount'].includes(doc.no_show_fee)",
+   "fieldname": "no_show_value",
+   "fieldtype": "Float",
+   "label": "Percent / Amount"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Deposit"
+  },
+  {
+   "default": "No Deposit",
+   "fieldname": "deposit_rule",
+   "fieldtype": "Select",
+   "label": "Deposit",
+   "options": "No Deposit\nFirst Night\nPercent of Stay\nFull Stay\nFixed Amount"
+  },
+  {
+   "depends_on": "eval:['Percent of Stay','Fixed Amount'].includes(doc.deposit_rule)",
+   "fieldname": "deposit_value",
+   "fieldtype": "Float",
+   "label": "Percent / Amount"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "0 = when booking. Never later than arrival.",
+   "fieldname": "deposit_due_days",
+   "fieldtype": "Int",
+   "label": "Deposit Due (Days After Booking)"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Wording for Guests"
+  },
+  {
+   "description": "Written from the rules above.",
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Revenue Management",
+ "name": "Cancellation Policy",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Night Auditor",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

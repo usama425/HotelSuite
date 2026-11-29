@@ -1,0 +1,267 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:rate_plan_name",
+ "creation": "2026-11-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "rate_plan_name",
+  "rate_code",
+  "is_active",
+  "column_break_2",
+  "meal_plan",
+  "cancellation_policy",
+  "column_break_3",
+  "show_online",
+  "corporate_only",
+  "section_break_4",
+  "min_stay",
+  "max_stay",
+  "column_break_5",
+  "valid_from",
+  "valid_to",
+  "column_break_6",
+  "min_advance_days",
+  "section_break_7",
+  "derived_from",
+  "column_break_8",
+  "derived_adjustment",
+  "section_break_9",
+  "rates",
+  "section_break_10",
+  "inclusions",
+  "tab_break_11",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Rate Plan"
+  },
+  {
+   "fieldname": "rate_plan_name",
+   "fieldtype": "Data",
+   "label": "Rate Plan",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "rate_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Room Only",
+   "fieldname": "meal_plan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Meal Plan",
+   "options": "Room Only\nBed and Breakfast\nHalf Board\nFull Board\nAll Inclusive"
+  },
+  {
+   "fieldname": "cancellation_policy",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cancellation Policy",
+   "options": "Cancellation Policy",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_online",
+   "fieldtype": "Check",
+   "label": "Bookable Online"
+  },
+  {
+   "description": "Hidden on the booking page; given through a company's profile.",
+   "fieldname": "corporate_only",
+   "fieldtype": "Check",
+   "label": "Negotiated (Companies Only)"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Stay Rules"
+  },
+  {
+   "default": "1",
+   "fieldname": "min_stay",
+   "fieldtype": "Int",
+   "label": "Minimum Stay (Nights)"
+  },
+  {
+   "description": "0 = no limit",
+   "fieldname": "max_stay",
+   "fieldtype": "Int",
+   "label": "Maximum Stay (Nights)"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Stays From"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Stays Until"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "For early-bird plans.",
+   "fieldname": "min_advance_days",
+   "fieldtype": "Int",
+   "label": "Book at Least (Days Ahead)"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Derived Pricing"
+  },
+  {
+   "description": "Use another plan's nightly rates, adjusted by the percentage. Leave empty to give this plan its own rates.",
+   "fieldname": "derived_from",
+   "fieldtype": "Link",
+   "label": "Price From Rate Plan",
+   "options": "Rate Plan"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "derived_from",
+   "description": "e.g. -10 for 10% cheaper",
+   "fieldname": "derived_adjustment",
+   "fieldtype": "Float",
+   "label": "Adjustment (%)",
+   "precision": "2"
+  },
+  {
+   "depends_on": "eval:!doc.derived_from",
+   "description": "Rates per room type and season. Room types without a rate use their rack rate. Shorter seasons win over longer ones.",
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Nightly Rates"
+  },
+  {
+   "fieldname": "rates",
+   "fieldtype": "Table",
+   "label": "Rates",
+   "options": "Rate Plan Rate"
+  },
+  {
+   "description": "Packages such as breakfast. Included packages are taken out of the room revenue; the others are charged on top of the rate.",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Inclusions"
+  },
+  {
+   "fieldname": "inclusions",
+   "fieldtype": "Table",
+   "label": "Inclusions",
+   "options": "Rate Plan Inclusion"
+  },
+  {
+   "fieldname": "tab_break_11",
+   "fieldtype": "Tab Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description (Shown to Guests)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Revenue Management",
+ "name": "Rate Plan",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Night Auditor",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "rate_code,meal_plan",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

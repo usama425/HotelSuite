@@ -1,0 +1,12 @@
+<div style="font-family: Arial, sans-serif; max-width: 560px; color: #1f2933;">
+	<h2 style="color: #b91c1c; margin-bottom: 4px;">{{ _("Your booking is cancelled") }}</h2>
+	<p>{{ _("Dear {0},").format(doc.guest_name) }}</p>
+	<p>{{ _("Booking {0} for {1} to {2} at {3} has been cancelled.").format(doc.name, frappe.format_value(doc.arrival_date, {"fieldtype": "Date"}), frappe.format_value(doc.departure_date, {"fieldtype": "Date"}), hotel.property_name) }}</p>
+	{% if fee %}
+	<p>{{ _("Under the booking's cancellation policy a fee of {0} applies.").format(frappe.format_value(fee, {"fieldtype": "Currency"})) }}</p>
+	{% else %}
+	<p>{{ _("No cancellation fee applies.") }}</p>
+	{% endif %}
+	<p>{{ _("We hope to welcome you another time.") }}</p>
+	<p style="color: #64748b; font-size: 13px;">{{ hotel.property_name }}{% if hotel.phone %} · {{ hotel.phone }}{% endif %}{% if hotel.email %} · {{ hotel.email }}{% endif %}</p>
+</div>

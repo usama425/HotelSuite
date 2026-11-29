@@ -1,0 +1,293 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "room_number",
+  "property",
+  "room_type",
+  "column_break_1",
+  "floor",
+  "wing",
+  "view",
+  "column_break_2",
+  "smoking",
+  "accessible",
+  "connecting_room",
+  "section_break_3",
+  "occupancy_status",
+  "housekeeping_status",
+  "service_status",
+  "column_break_4",
+  "current_reservation",
+  "current_guest",
+  "column_break_5",
+  "attendant",
+  "last_cleaned_on",
+  "section_break_6",
+  "is_active",
+  "sort_order",
+  "column_break_7",
+  "notes"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "room_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Room Number",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Hotel Property",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "room_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Room Type",
+   "options": "Room Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "floor",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Floor"
+  },
+  {
+   "fieldname": "wing",
+   "fieldtype": "Data",
+   "label": "Wing / Building"
+  },
+  {
+   "fieldname": "view",
+   "fieldtype": "Select",
+   "label": "View",
+   "options": "\nCity\nSea\nGarden\nPool\nMountain\nCourtyard\nStreet"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "smoking",
+   "fieldtype": "Check",
+   "label": "Smoking Room"
+  },
+  {
+   "fieldname": "accessible",
+   "fieldtype": "Check",
+   "label": "Accessible Room"
+  },
+  {
+   "fieldname": "connecting_room",
+   "fieldtype": "Link",
+   "label": "Connects To",
+   "options": "Guest Room"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "default": "Vacant",
+   "fieldname": "occupancy_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Occupancy",
+   "no_copy": 1,
+   "options": "Vacant\nOccupied",
+   "read_only": 1
+  },
+  {
+   "default": "Inspected",
+   "fieldname": "housekeeping_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Housekeeping",
+   "options": "Dirty\nCleaning\nClean\nInspected",
+   "read_only": 1
+  },
+  {
+   "default": "In Service",
+   "fieldname": "service_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Service",
+   "no_copy": 1,
+   "options": "In Service\nOut of Order\nOut of Service",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_reservation",
+   "fieldtype": "Link",
+   "label": "Current Reservation",
+   "no_copy": 1,
+   "options": "Room Reservation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_guest",
+   "fieldtype": "Data",
+   "label": "Current Guest",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attendant",
+   "fieldtype": "Link",
+   "label": "Attendant Today",
+   "no_copy": 1,
+   "options": "Housekeeping Attendant",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_cleaned_on",
+   "fieldtype": "Datetime",
+   "label": "Last Cleaned",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Room Rack Order"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hotel Setup",
+ "name": "Guest Room",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Housekeeping Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Night Auditor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Room Attendant",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "room_number,room_type,floor",
+ "show_title_field_in_link": 1,
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "room_number",
+ "track_changes": 1
+}

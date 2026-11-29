@@ -1,0 +1,756 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-09 10:00:00.000000",
+ "default_print_format": "HotelSuite Booking Confirmation",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "property",
+  "status",
+  "booking_channel",
+  "column_break_2",
+  "guest",
+  "guest_name",
+  "vip",
+  "column_break_3",
+  "email",
+  "phone",
+  "company",
+  "section_break_4",
+  "arrival_date",
+  "departure_date",
+  "nights",
+  "column_break_5",
+  "adults",
+  "children",
+  "column_break_6",
+  "eta",
+  "section_break_7",
+  "room_type",
+  "room",
+  "column_break_8",
+  "inventory_room_type",
+  "upgrade_reason",
+  "section_break_9",
+  "rate_plan",
+  "meal_plan",
+  "column_break_10",
+  "manual_rate",
+  "nightly_rate",
+  "rate_reason",
+  "column_break_11",
+  "average_rate",
+  "total_room_charges",
+  "total_extras",
+  "estimated_total",
+  "section_break_12",
+  "cancellation_policy",
+  "policy_summary",
+  "column_break_13",
+  "guarantee",
+  "option_date",
+  "column_break_14",
+  "deposit_required",
+  "deposit_due_date",
+  "deposit_paid",
+  "section_break_15",
+  "special_requests",
+  "column_break_16",
+  "internal_notes",
+  "column_break_17",
+  "guest_preferences",
+  "tab_break_18",
+  "section_break_19",
+  "stay_nights",
+  "section_break_20",
+  "extras",
+  "section_break_21",
+  "routing",
+  "tab_break_22",
+  "additional_guests",
+  "tab_break_23",
+  "section_break_24",
+  "booked_on",
+  "booked_by",
+  "column_break_25",
+  "lead_days",
+  "online_check_in",
+  "section_break_26",
+  "checked_in_on",
+  "checked_in_by",
+  "column_break_27",
+  "checked_out_on",
+  "checked_out_by",
+  "early_departure",
+  "section_break_28",
+  "room_moves",
+  "section_break_29",
+  "cancelled_on",
+  "cancellation_fee",
+  "column_break_30",
+  "cancellation_reason",
+  "fee_waived",
+  "cancelled_business_date",
+  "manage_token",
+  "confirmation_sent",
+  "pre_arrival_sent",
+  "deposit_reminder_sent",
+  "color"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Reservation"
+  },
+  {
+   "default": "RSV-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "RSV-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Hotel Property",
+   "reqd": 1
+  },
+  {
+   "default": "Confirmed",
+   "description": "Changes through the buttons above once the booking is saved.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Tentative\nConfirmed\nChecked In\nChecked Out\nCancelled\nNo Show",
+   "read_only_depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "booking_channel",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Booking Channel",
+   "options": "Booking Channel"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Leave empty to create the guest profile from the name and contact details.",
+   "fieldname": "guest",
+   "fieldtype": "Link",
+   "label": "Guest",
+   "options": "Hotel Guest"
+  },
+  {
+   "bold": 1,
+   "fieldname": "guest_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Guest Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "guest.vip",
+   "fieldname": "vip",
+   "fieldtype": "Data",
+   "label": "VIP",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Hotel Company"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Stay"
+  },
+  {
+   "fieldname": "arrival_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Arrival",
+   "reqd": 1
+  },
+  {
+   "fieldname": "departure_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Departure",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nights",
+   "fieldtype": "Int",
+   "label": "Nights",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "fieldname": "adults",
+   "fieldtype": "Int",
+   "label": "Adults",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "children",
+   "fieldtype": "Int",
+   "label": "Children"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eta",
+   "fieldtype": "Time",
+   "label": "Expected Arrival Time"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Room"
+  },
+  {
+   "fieldname": "room_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Room Type",
+   "options": "Room Type",
+   "reqd": 1
+  },
+  {
+   "description": "Can be assigned later: on the Room Rack, the Front Desk page or at check-in.",
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Room",
+   "options": "Guest Room"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inventory_room_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Room Type in Use",
+   "no_copy": 1,
+   "options": "Room Type",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.room && doc.inventory_room_type && doc.inventory_room_type != doc.room_type",
+   "description": "The booked room type is still charged.",
+   "fieldname": "upgrade_reason",
+   "fieldtype": "Data",
+   "label": "Reason for a Different Room Type"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Rate"
+  },
+  {
+   "description": "Empty = the company's, the channel's or the default rate plan.",
+   "fieldname": "rate_plan",
+   "fieldtype": "Link",
+   "label": "Rate Plan",
+   "options": "Rate Plan"
+  },
+  {
+   "fetch_from": "rate_plan.meal_plan",
+   "fieldname": "meal_plan",
+   "fieldtype": "Data",
+   "label": "Meal Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manual_rate",
+   "fieldtype": "Check",
+   "label": "Set the Rate by Hand"
+  },
+  {
+   "depends_on": "manual_rate",
+   "fieldname": "nightly_rate",
+   "fieldtype": "Currency",
+   "label": "Nightly Rate",
+   "mandatory_depends_on": "manual_rate"
+  },
+  {
+   "depends_on": "manual_rate",
+   "fieldname": "rate_reason",
+   "fieldtype": "Data",
+   "label": "Reason",
+   "mandatory_depends_on": "manual_rate"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_rate",
+   "fieldtype": "Currency",
+   "label": "Average Nightly Rate",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_room_charges",
+   "fieldtype": "Currency",
+   "label": "Room Total",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_extras",
+   "fieldtype": "Currency",
+   "label": "Packages and Extras",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "estimated_total",
+   "fieldtype": "Currency",
+   "label": "Stay Total",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Policy and Deposit"
+  },
+  {
+   "fieldname": "cancellation_policy",
+   "fieldtype": "Link",
+   "label": "Cancellation Policy",
+   "options": "Cancellation Policy",
+   "read_only": 1
+  },
+  {
+   "fieldname": "policy_summary",
+   "fieldtype": "Small Text",
+   "label": "Policy",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "guarantee",
+   "fieldtype": "Select",
+   "label": "Guaranteed By",
+   "options": "\nCredit Card\nDeposit\nCompany\nTravel Agent\nNot Guaranteed"
+  },
+  {
+   "depends_on": "eval:doc.status=='Tentative'",
+   "description": "Tentative bookings are released after this date.",
+   "fieldname": "option_date",
+   "fieldtype": "Date",
+   "label": "Hold Until"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deposit_required",
+   "fieldtype": "Currency",
+   "label": "Deposit Required",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "deposit_due_date",
+   "fieldtype": "Date",
+   "label": "Deposit Due",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "deposit_paid",
+   "fieldtype": "Currency",
+   "label": "Paid in Advance",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Requests"
+  },
+  {
+   "fieldname": "special_requests",
+   "fieldtype": "Small Text",
+   "label": "Guest Requests"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Small Text",
+   "label": "Internal Notes"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "guest.preferences",
+   "fieldname": "guest_preferences",
+   "fieldtype": "Small Text",
+   "label": "Guest Preferences",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_18",
+   "fieldtype": "Tab Break",
+   "label": "Nights and Billing"
+  },
+  {
+   "description": "The night audit posts each night to the guest's folio.",
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break",
+   "label": "Nightly Rates"
+  },
+  {
+   "fieldname": "stay_nights",
+   "fieldtype": "Table",
+   "label": "Nights",
+   "options": "Reservation Night",
+   "read_only": 1
+  },
+  {
+   "description": "Charges the night audit posts every night or once, e.g. parking or an extra bed.",
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Extras"
+  },
+  {
+   "fieldname": "extras",
+   "fieldtype": "Table",
+   "label": "Extras",
+   "options": "Reservation Extra"
+  },
+  {
+   "description": "Send charges to another folio, e.g. room and city tax to the company.",
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Billing Instructions"
+  },
+  {
+   "fieldname": "routing",
+   "fieldtype": "Table",
+   "label": "Routing",
+   "options": "Reservation Routing"
+  },
+  {
+   "fieldname": "tab_break_22",
+   "fieldtype": "Tab Break",
+   "label": "Guests"
+  },
+  {
+   "fieldname": "additional_guests",
+   "fieldtype": "Table",
+   "label": "Accompanying Guests",
+   "options": "Reservation Guest"
+  },
+  {
+   "fieldname": "tab_break_23",
+   "fieldtype": "Tab Break",
+   "label": "History"
+  },
+  {
+   "fieldname": "section_break_24",
+   "fieldtype": "Section Break",
+   "label": "Booking"
+  },
+  {
+   "fieldname": "booked_on",
+   "fieldtype": "Datetime",
+   "label": "Booked On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "booked_by",
+   "fieldtype": "Link",
+   "label": "Booked By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lead_days",
+   "fieldtype": "Int",
+   "label": "Booked Days Ahead",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "online_check_in",
+   "fieldtype": "Check",
+   "label": "Pre-Registered Online",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_26",
+   "fieldtype": "Section Break",
+   "label": "Stay"
+  },
+  {
+   "fieldname": "checked_in_on",
+   "fieldtype": "Datetime",
+   "label": "Checked In",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_in_by",
+   "fieldtype": "Link",
+   "label": "Checked In By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checked_out_on",
+   "fieldtype": "Datetime",
+   "label": "Checked Out",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_out_by",
+   "fieldtype": "Link",
+   "label": "Checked Out By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "early_departure",
+   "fieldtype": "Check",
+   "label": "Left Early",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_28",
+   "fieldtype": "Section Break",
+   "label": "Room Moves"
+  },
+  {
+   "fieldname": "room_moves",
+   "fieldtype": "Table",
+   "label": "Room Moves",
+   "options": "Reservation Room Move",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_29",
+   "fieldtype": "Section Break",
+   "label": "Cancellation"
+  },
+  {
+   "fieldname": "cancelled_on",
+   "fieldtype": "Datetime",
+   "label": "Cancelled On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancellation_fee",
+   "fieldtype": "Currency",
+   "label": "Fee Charged",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_30",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "fee_waived",
+   "fieldtype": "Check",
+   "label": "Fee Waived",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancelled_business_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Cancelled on Business Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "manage_token",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Manage Token",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "confirmation_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Confirmation Sent",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pre_arrival_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Pre-Arrival Email Sent",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "deposit_reminder_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Deposit Reminder Sent",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "hidden": 1,
+   "label": "Colour",
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Front Office",
+ "name": "Room Reservation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Night Auditor",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "guest_name,room,arrival_date,status",
+ "show_title_field_in_link": 0,
+ "sort_field": "arrival_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "guest_name",
+ "track_changes": 1
+}
