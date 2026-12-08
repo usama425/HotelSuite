@@ -90,9 +90,8 @@ def plan_problems(
 		problems.append(_("Rate plan {0} is not active.").format(rate_plan))
 	if online and (not plan.show_online or plan.corporate_only):
 		problems.append(_("Rate plan {0} is not sold online.").format(rate_plan))
-	if plan.corporate_only and not online:
-		if not company:
-			problems.append(_("Rate plan {0} is for company bookings only.").format(rate_plan))
+	if plan.corporate_only and not online and not company:
+		problems.append(_("Rate plan {0} is for company bookings only.").format(rate_plan))
 	last_night = calc.stay_nights(arrival, departure)[-1] if departure > arrival else arrival
 	if plan.valid_from and arrival < getdate(plan.valid_from):
 		problems.append(
