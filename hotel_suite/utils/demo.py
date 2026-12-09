@@ -225,7 +225,7 @@ def setup(property_name: str):
 				"rate_plan": rate_plan,
 				"allow_direct_billing": direct,
 				"commission_percent": commission,
-				"email": "bookings@{}.example.com".format(name.split()[0].lower()),
+				"email": f"bookings@{name.split()[0].lower()}.example.com",
 				"address": "Business Park, Port Avalon",
 			},
 		)

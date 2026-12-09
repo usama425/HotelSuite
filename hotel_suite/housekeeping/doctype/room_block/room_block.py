@@ -32,9 +32,7 @@ class RoomBlock(Document):
 				frappe.throw(
 					_("Move these bookings to another room first: {0}").format(
 						", ".join(
-							"{} ({}, {} to {})".format(
-								s.name, s.guest_name, formatdate(s.arrival_date), formatdate(s.departure_date)
-							)
+							f"{s.name} ({s.guest_name}, {formatdate(s.arrival_date)} to {formatdate(s.departure_date)})"
 							for s in stays
 						)
 					),

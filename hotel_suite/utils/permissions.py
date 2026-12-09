@@ -54,7 +54,7 @@ def housekeeping_task_query(user=None, doctype=None):
 	user = user or frappe.session.user
 	if not is_attendant_only(user):
 		return ""
-	return "`tabHousekeeping Task`.`attendant_user` = {}".format(frappe.db.escape(user))
+	return f"`tabHousekeeping Task`.`attendant_user` = {frappe.db.escape(user)}"
 
 
 def housekeeping_task_permission(doc, ptype=None, user=None):
