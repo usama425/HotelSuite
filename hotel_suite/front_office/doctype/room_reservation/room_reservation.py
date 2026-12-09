@@ -94,11 +94,14 @@ class RoomReservation(Document):
 				)
 			if not calc.can_transition(calc.RESERVATION_FLOW, before.status, self.status):
 				frappe.throw(_("A {0} booking cannot become {1}.").format(_(before.status), _(self.status)))
-		if before.status in CLOSED_STATUSES and not self.flags.status_change:
-			if self.changed(*LOCKED_WHEN_CLOSED):
-				frappe.throw(
-					_("{0} bookings cannot be changed.").format(_(before.status)), title=_("Booking Closed")
-				)
+		if (
+			before.status in CLOSED_STATUSES
+			and not self.flags.status_change
+			and self.changed(*LOCKED_WHEN_CLOSED)
+		):
+			frappe.throw(
+				_("{0} bookings cannot be changed.").format(_(before.status)), title=_("Booking Closed")
+			)
 		if before.status == "Checked In" and self.status == "Checked In":
 			if self.changed("arrival_date", "property"):
 				frappe.throw(_("The arrival date of an in-house guest cannot change."))

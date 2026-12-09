@@ -91,9 +91,9 @@ class GuestFolio(Document):
 		removed = set(old) - {row.name for row in self.transactions}
 		if removed and not self.flags.allow_row_changes:
 			frappe.throw(_("Folio lines cannot be deleted. Void them or transfer them instead."))
-		if before and before.status == "Closed" and self.status == "Closed":
-			if removed or any(row.name not in old for row in self.transactions):
-				frappe.throw(_("Folio {0} is closed.").format(self.name))
+		still_closed = before and before.status == "Closed" and self.status == "Closed"
+		if still_closed and (removed or any(row.name not in old for row in self.transactions)):
+			frappe.throw(_("Folio {0} is closed.").format(self.name))
 
 	def set_totals(self):
 		lines = []

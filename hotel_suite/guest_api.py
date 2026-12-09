@@ -55,9 +55,12 @@ def _stay(property_name: str, arrival, departure, adults, children, settings) ->
 	today = getdate(nowdate())
 	if arrival < today:
 		frappe.throw(_("Choose an arrival date from today."))
-	if arrival == today and settings.same_day_until:
-		if now_datetime().time() > calc.to_time(settings.same_day_until):
-			frappe.throw(_("Bookings for tonight are closed. Please call the hotel."))
+	if (
+		arrival == today
+		and settings.same_day_until
+		and now_datetime().time() > calc.to_time(settings.same_day_until)
+	):
+		frappe.throw(_("Bookings for tonight are closed. Please call the hotel."))
 	if departure <= arrival:
 		frappe.throw(_("The departure must be after the arrival."))
 	if (departure - arrival).days > (cint(settings.max_online_nights) or 21):
