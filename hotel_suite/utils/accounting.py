@@ -84,8 +84,8 @@ def make_night_audit_journal_entry(audit) -> str:
 			return
 		row = {
 			"account": account,
-			"debit_in_account_currency": amount if amount > 0 else 0,
-			"credit_in_account_currency": -amount if amount < 0 else 0,
+			"debit_in_account_currency": max(amount, 0),
+			"credit_in_account_currency": max(-amount, 0),
 			"cost_center": cost_center,
 		}
 		if party:
