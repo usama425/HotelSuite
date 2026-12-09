@@ -247,8 +247,8 @@ def _doc(doctype: str, name: str | None, values: dict) -> str:
 
 def create_guests() -> dict:
 	guests = {}
-	for index, (first, last, country, document, vip) in enumerate(GUESTS, start=1):
-		country = country if frappe.db.exists("Country", country) else None
+	for index, (first, last, country_name, document, vip) in enumerate(GUESTS, start=1):
+		country = country_name if frappe.db.exists("Country", country_name) else None
 		guests[first] = _doc(
 			"Hotel Guest",
 			None,
