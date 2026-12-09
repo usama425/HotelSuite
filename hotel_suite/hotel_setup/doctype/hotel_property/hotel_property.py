@@ -16,9 +16,12 @@ class HotelProperty(Document):
 			frappe.throw(_("The code can only have letters and digits (at most 8)."))
 		if not self.current_business_date:
 			self.current_business_date = nowdate()
-		if not self.is_new() and self.has_value_changed("property_code"):
-			if frappe.db.exists("Guest Room", {"property": self.name}):
-				frappe.throw(_("The code is part of the room names and cannot change once rooms exist."))
+		if (
+			not self.is_new()
+			and self.has_value_changed("property_code")
+			and frappe.db.exists("Guest Room", {"property": self.name})
+		):
+			frappe.throw(_("The code is part of the room names and cannot change once rooms exist."))
 		self.total_rooms = (
 			frappe.db.count("Guest Room", {"property": self.name, "is_active": 1}) if not self.is_new() else 0
 		)
