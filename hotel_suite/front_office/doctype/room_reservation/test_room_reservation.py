@@ -5,7 +5,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, getdate, nowdate
 
-from hotel_suite.tests.factories import DOUBLE, SUITE, book, folio, room, sample_hotel, settle
+from hotel_suite.tests.factories import SUITE, book, folio, room, sample_hotel, settle
 from hotel_suite.utils import front_desk
 
 
