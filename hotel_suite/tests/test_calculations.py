@@ -2,7 +2,10 @@
 
 from datetime import date, datetime, time, timedelta
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
 from hotel_suite.utils.calculations import (
 	HOUSEKEEPING_FLOW,
@@ -82,7 +85,7 @@ FLEXIBLE = {
 }
 
 
-class TestDatesAndRates(FrappeTestCase):
+class TestDatesAndRates(UnitTestCase):
 	def test_money_rounds_half_up(self):
 		self.assertEqual(money(2.675), 2.68)
 		self.assertEqual(money(-2.675), -2.68)
@@ -146,7 +149,7 @@ class TestDatesAndRates(FrappeTestCase):
 		self.assertFalse(split_night(30, included, 2, 1)["valid"])
 
 
-class TestTaxesAndFolios(FrappeTestCase):
+class TestTaxesAndFolios(UnitTestCase):
 	def test_inclusive_tax_never_loses_a_cent(self):
 		result = split_tax(100, [("VAT", 10), ("Levy", 2)], inclusive=True)
 		self.assertEqual(result["net"], 89.29)
@@ -204,7 +207,7 @@ class TestTaxesAndFolios(FrappeTestCase):
 		self.assertEqual(city_tax(0, "Per Room per Night", 3), 0)
 
 
-class TestPolicies(FrappeTestCase):
+class TestPolicies(UnitTestCase):
 	RATES = (100, 120, 120)
 
 	def test_fee_rules(self):
@@ -240,7 +243,7 @@ class TestPolicies(FrappeTestCase):
 		self.assertEqual(deposit_terms({}, self.RATES, "2026-11-01", "2026-11-20")["amount"], 0)
 
 
-class TestStaysAndAudit(FrappeTestCase):
+class TestStaysAndAudit(UnitTestCase):
 	def test_status_flows(self):
 		self.assertTrue(can_transition(RESERVATION_FLOW, "Confirmed", "Checked In"))
 		self.assertTrue(can_transition(RESERVATION_FLOW, "Tentative", "Checked In"))
@@ -304,7 +307,7 @@ class TestStaysAndAudit(FrappeTestCase):
 		self.assertTrue(auto_audit_due(day, datetime(2026, 11, 12, 1, 0), "03:00"))
 
 
-class TestHousekeeping(FrappeTestCase):
+class TestHousekeeping(UnitTestCase):
 	def test_room_readiness_and_status(self):
 		self.assertTrue(room_ready("Clean"))
 		self.assertFalse(room_ready("Clean", inspection_required=True))
