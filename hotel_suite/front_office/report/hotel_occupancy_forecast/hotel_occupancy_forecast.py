@@ -8,7 +8,7 @@ from collections import defaultdict
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, cint, flt, getdate
+from frappe.utils import add_days, flt, getdate
 
 from hotel_suite.utils import availability
 from hotel_suite.utils import calculations as calc
