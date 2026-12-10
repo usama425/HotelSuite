@@ -16,6 +16,7 @@ from hotel_suite.utils.calculations import (
 	block_overlaps,
 	can_transition,
 	cancellation_fee,
+	check_in_datetime,
 	check_out_departure,
 	city_tax,
 	combine_adjustments,
@@ -25,6 +26,8 @@ from hotel_suite.utils.calculations import (
 	free_by_night,
 	free_cancellation_until,
 	inclusion_total,
+	is_weekend,
+	lead_days,
 	money,
 	night_price,
 	nights_to_post_at_check_out,
@@ -344,3 +347,20 @@ class TestHousekeeping(UnitTestCase):
 		tasks = [{"name": "T1", "room": "101", "floor": 1, "credits": 1}]
 		result = assign_rooms(tasks, [{"name": "Ana"}, {"name": "Ben"}], loads={"Ana": 6})
 		self.assertEqual(result, {"T1": "Ben"})
+
+
+class TestStayDates(UnitTestCase):
+	def test_weekend_nights(self):
+		self.assertTrue(is_weekend(date(2026, 5, 1), ("Friday", "Saturday")))  # a Friday
+		self.assertFalse(is_weekend(date(2026, 5, 3), ("Friday", "Saturday")))
+		self.assertFalse(is_weekend(date(2026, 5, 1)))
+
+	def test_check_in_time(self):
+		self.assertEqual(check_in_datetime("2026-05-01", "14:00:00"), datetime(2026, 5, 1, 14, 0))
+		self.assertEqual(
+			check_in_datetime(date(2026, 5, 1), timedelta(hours=15)), datetime(2026, 5, 1, 15, 0)
+		)
+
+	def test_lead_days(self):
+		self.assertEqual(lead_days(date(2026, 4, 1), date(2026, 5, 1)), 30)
+		self.assertEqual(lead_days(date(2026, 5, 2), date(2026, 5, 1)), 0)
