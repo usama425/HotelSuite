@@ -22,10 +22,11 @@ def send_email(recipients, subject, template, args, reference=(None, None), atta
 			reference_name=reference[1],
 			attachments=attachments,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title="HotelSuite: email failed")
 		return False
+	else:
+		return True
 
 
 def users_with_role(*role_names: str) -> list[str]:
