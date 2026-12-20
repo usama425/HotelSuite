@@ -481,6 +481,12 @@ hotel_suite/
 
 _Add screenshots of the Room Rack with drag-and-drop, the Front Desk page, a guest folio with split billing, the Night Audit checks and report, the Housekeeping Board and the online booking page here._
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, code style and how to run the tests, and use the [issue forms](https://github.com/usama425/HotelSuite/issues/new/choose) to report a bug or request a feature.
+
+Security problems should be reported privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. See [license.txt](license.txt).
